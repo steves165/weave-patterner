@@ -62,7 +62,7 @@ resource "aws_lambda_function" "feedback" {
   function_name    = local.name
   description      = "Weave Patterner's feedback form: opens GitHub issues (infra/feedback)"
   role             = aws_iam_role.feedback.arn
-  runtime          = "nodejs22.x"
+  runtime          = "nodejs24.x"
   architectures    = ["arm64"]
   handler          = "feedback.handler"
   filename         = data.archive_file.feedback.output_path
@@ -167,7 +167,7 @@ resource "aws_lambda_function" "killswitch" {
   function_name    = "${local.name}-killswitch"
   description      = "Turns the feedback function off when it gets too many requests (infra/feedback)"
   role             = aws_iam_role.killswitch.arn
-  runtime          = "nodejs22.x"
+  runtime          = "nodejs24.x"
   architectures    = ["arm64"]
   handler          = "killswitch.handler"
   filename         = data.archive_file.killswitch.output_path
