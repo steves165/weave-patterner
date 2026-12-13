@@ -20,10 +20,9 @@ import {
 } from '@mui/material'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { loadChime, playChime, saveChime } from '../chime'
-import { layerMap, pickLayers } from '../layers'
 import { isDirectTieup } from '../liftplan'
 import { computeDrawdown, type Draft } from '../weave'
-import { loadProgress, type Progress, pickInfo, saveProgress, step, weftChanges } from '../weaving'
+import { layerGuide, loadProgress, type Progress, pickInfo, saveProgress, step, weftChanges } from '../weaving'
 import { ThreadingSteps } from './ThreadingSteps'
 
 interface Props {
@@ -83,11 +82,8 @@ export function WeavingMode({ open, name, draft, onClose }: Props) {
   // Weaving pick by pick, or threading end by end.
   const [task, setTask] = useState<'weave' | 'thread'>('weave')
   const [chime, setChime] = useState(loadChime)
-  // For double cloth: which layer each pick weaves.
-  const layers = useMemo(
-    () => (open ? pickLayers(layerMap(draft, 'face'), layerMap(draft, 'back')) : []),
-    [open, draft],
-  )
+  // For double cloth: which layer each pick weaves (nothing for single-layer cloth).
+  const layers = useMemo(() => (open ? layerGuide(draft) : []), [open, draft])
   const [goTo, setGoTo] = useState('')
 
   useEffect(() => {

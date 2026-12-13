@@ -1,15 +1,19 @@
 import { beforeEach, describe, expect, it } from 'vitest'
+import { PRESETS } from './colors'
+import { doubleCloth } from './doublecloth'
 import { greenBlocks } from './testUtils'
 import { defaultDraft } from './weave'
 import {
   endInfo,
   heddleCounts,
+  layerGuide,
   loadProgress,
   loadThreadProgress,
   pickInfo,
   saveProgress,
   saveThreadProgress,
   step,
+  weavesInLayers,
   weftChanges,
 } from './weaving'
 
@@ -97,5 +101,57 @@ describe('threading and weft changes', () => {
     expect([2, 3, 4].map((p) => weftChanges(d, p))).toEqual([false, true, true])
     d.weftColors[31] = '#000000'
     expect(weftChanges(d, 0)).toBe(true)
+  })
+})
+
+describe('layerGuide', () => {
+  const preset = (id: string) => {
+    const p = PRESETS.find((x) => x.id === id)
+    if (!p) throw new Error(`No preset ${id}`)
+    return p.build('#222222', '#eeeeee', '#cc3333')
+  }
+  const COLORS = { warpA: '#000000', warpB: '#ffffff', weftA: '#111111', weftB: '#eeeeee' }
+
+  it.each(['herringbone', 'rosepath', 'birds-eye'])('gives no layer guidance for %s, which is single cloth', (id) => {
+    const d = preset(id)
+    expect(weavesInLayers(d)).toBe(false)
+    expect(layerGuide(d)).toEqual([])
+  })
+
+  it('gives none for any of the single-layer presets, or the Green blocks sample', () => {
+    for (const p of PRESETS) expect(layerGuide(p.build('#222222', '#eeeeee', '#cc3333')), p.id).toEqual([])
+    expect(layerGuide(greenBlocks())).toEqual([])
+  })
+
+  it('labels each pick of real double cloth top or bottom', () => {
+    const d = doubleCloth({ structure: 'separate', weave: 'plain', repeats: 4, ...COLORS })
+    expect(weavesInLayers(d)).toBe(true)
+    expect(layerGuide(d).slice(0, 4)).toEqual(['top', 'bottom', 'top', 'bottom'])
+  })
+
+  it.each(['separate', 'tubular', 'double-width', 'stitched'] as const)(
+    'still finds the layers in %s double cloth, plain or twill',
+    (structure) => {
+      for (const weave of ['plain', 'twill'] as const) {
+        for (const stitchEvery of [1, 2]) {
+          const d = doubleCloth({ structure, weave, repeats: 4, stitchEvery, ...COLORS })
+          expect(
+            layerGuide(d).every((l) => l === 'top' || l === 'bottom'),
+            `${weave} ${stitchEvery}`,
+          ).toBe(true)
+        }
+      }
+    },
+  )
+
+  it('says the layers swap across the width in block double cloth', () => {
+    const d = doubleCloth({
+      structure: 'blocks',
+      weave: 'plain',
+      repeats: 1,
+      ...COLORS,
+      profile: { threading: [1, 1, 2, 2], treadling: [1, 1], tieup: [[true], [false]] },
+    })
+    expect(layerGuide(d).slice(0, 4)).toEqual(['both', 'both', 'both', 'both'])
   })
 })
