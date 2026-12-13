@@ -17,6 +17,28 @@ test('has its own name, logo, page title and a link back to Weave Patterner', as
   await expect(page.getByRole('group', { name: 'Threading' })).toBeVisible()
 })
 
+for (const [width, height] of [
+  [1440, 900],
+  [1280, 800],
+]) {
+  test(`the chart's name fits in the app bar at ${width}×${height}, the file buttons as icons`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    const name = page.getByRole('banner').getByText('Cable panel', { exact: true })
+    await expect(name).toBeVisible()
+    expect(await name.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+    const samples = page.getByRole('navigation', { name: 'File' }).getByRole('button', { name: 'Samples' })
+    await expect(samples).toBeVisible()
+    await expect(samples).not.toContainText('Samples')
+  })
+}
+
+test('the file buttons keep their labels on a wide screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1700, height: 900 })
+  await expect(page.getByRole('navigation', { name: 'File' }).getByRole('button', { name: 'Samples' })).toContainText(
+    'Samples',
+  )
+})
+
 test('Weave Patterner links to Knit Patterner from the footer', async ({ page }) => {
   await openApp(page)
   await page.getByRole('contentinfo').getByRole('link', { name: 'Knit Patterner' }).click()

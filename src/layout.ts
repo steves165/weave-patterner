@@ -12,8 +12,11 @@ export const useCompact = () => useMediaQuery('(max-width: 899.95px)', { noSsr: 
 /** Primary input is a finger rather than a mouse or pen. */
 export const useTouch = () => useMediaQuery('(pointer: coarse)', { noSsr: true })
 
-/** Narrower than a big desktop: the file buttons in the app bar drop their labels. */
-export const useMidWidth = () => useMediaQuery('(max-width: 1439.95px)', { noSsr: true })
+/**
+ * Narrower than a big desktop: the file buttons in the app bar drop their labels. An app bar with more in it than the
+ * weave app's (knitting has Samples too) passes the width its labelled buttons need beside the pattern name.
+ */
+export const useMidWidth = (labelsFrom = 1440) => useMediaQuery(`(max-width: ${labelsFrom - 0.05}px)`, { noSsr: true })
 
 /** Laptop or landscape tablet: the app bar keeps only the name's mark and icon-only Tools and 3D buttons. */
 export const useNarrow = () => useMediaQuery('(max-width: 1199.95px)', { noSsr: true })

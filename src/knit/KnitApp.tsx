@@ -166,6 +166,10 @@ const knitLine = (chart: KnitChart) =>
 
 const KEY = 'knit-current'
 const VIEW_KEY = 'knit-view'
+/** The app bar keeps room for this much of the chart's name: 12rem, a little less on small laptops so all fits. */
+const TITLE_MIN = 'min(12rem, 13vw)'
+/** The window width from which the file buttons have room for their labels beside the name and the rest. */
+const KNIT_LABELS_FROM = 1680
 
 interface Saved {
   name: string
@@ -380,7 +384,7 @@ export default function KnitApp() {
   const phone = usePhone()
   const touch = useTouch()
   const narrow = useNarrow() || compact
-  const fileCompact = useMidWidth() || compact
+  const fileCompact = useMidWidth(KNIT_LABELS_FROM) || compact
   const roomForSidebar = useRoomForSidebar()
 
   const [consent, setConsentState] = useState<Consent | null>(loadConsent)
@@ -961,7 +965,8 @@ export default function KnitApp() {
             sx={{
               display: 'flex',
               flexDirection: 'column',
-              minWidth: 0,
+              // Room for a chart's name beside the buttons on desktops; narrower, it takes whatever is left.
+              minWidth: narrow ? 0 : TITLE_MIN,
               flex: compact ? '1 1 auto' : '0 1 auto',
               ml: compact ? 1 : 0,
             }}
