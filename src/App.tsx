@@ -66,6 +66,7 @@ import { useYarns } from './hooks/useYarns'
 import { draftPng, draftSvg } from './imageExport'
 import { useCompact, usePhone, useRoomForSidebar, useTouch, useViewportWidth } from './layout'
 import { isDirectTieup, toLiftplan, toTreadling } from './liftplan'
+import { resizeLoss } from './loomSize'
 import { patternColours } from './seasons'
 import { selvedgeMisses } from './selvedge'
 import { patternUrl } from './share'
@@ -451,12 +452,14 @@ export default function App() {
       draft={draft}
       name={name}
       touch={touch}
-      onResize={(dim, n) =>
+      onResize={(dim, n) => {
         // Without a tie-up, a lift plan has one column per shaft.
-        update((d) =>
-          keepLiftplan(resizeDraft(d, dim === 'shafts' && view.noTieup ? { shafts: n, treadles: n } : { [dim]: n })),
-        )
-      }
+        const dims = dim === 'shafts' && view.noTieup ? { shafts: n, treadles: n } : { [dim]: n }
+        update((d) => keepLiftplan(resizeDraft(d, dims)))
+        // Fewer shafts or treadles drop marks off the grids, which is easy to miss: say so, and how to get them back.
+        const lost = resizeLoss(draft, dims, view.noTieup)
+        if (lost) setToast(`${lost[0].toUpperCase()}${lost.slice(1)}. Undo with Ctrl+Z or the undo button.`)
+      }}
       cellSize={cellSize}
       onCellSize={(n) => setView({ cellSize: n })}
       onFillWarp={(c) => update((d) => ({ ...d, warpColors: d.warpColors.map(() => c) }))}

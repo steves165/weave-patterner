@@ -143,6 +143,36 @@ test('supports up to 128 shafts and treadles', async ({ page }) => {
   await expect(page.getByText('128 shafts · 128 treadles').first()).toBeVisible()
 })
 
+test('loom sizes show their range, and say when a value is held to it', async ({ page }) => {
+  const settings = page.getByRole('complementary', { name: 'Pattern settings' })
+  const shafts = settings.getByLabel('Shafts', { exact: true })
+  const shaftsNote = settings.locator(`#${await shafts.getAttribute('aria-describedby')}`)
+  await expect(shaftsNote).toHaveText('2–128')
+  await expect(settings.getByText('4–400')).toHaveCount(2) // ends and picks
+
+  await setField(shafts, '999')
+  await expect(shafts).toHaveValue('128')
+  await expect(shaftsNote).toHaveText('Max 128 shafts — set to 128')
+  // Typing again puts the range back.
+  await shafts.fill('12')
+  await expect(shaftsNote).toHaveText('2–128')
+  await shafts.press('Enter')
+  await expect(shafts).toHaveValue('12')
+
+  // Shrinking below the threading says what went, and how to undo it.
+  await setField(shafts, '0')
+  await expect(shafts).toHaveValue('2')
+  await expect(shaftsNote).toHaveText('Min 2 shafts — set to 2')
+  await expect(toast(page)).toContainText(/ends on shafts 3–12 now unthreaded\. Undo with Ctrl\+Z/)
+  await toolbarButton(page, 'Undo').click()
+  await expect(shafts).toHaveValue('12')
+
+  // Clearing a field and leaving it keeps the loom as it was.
+  await setField(shafts, '')
+  await expect(shafts).toHaveValue('12')
+  await expect(shaftsNote).toHaveText('2–128')
+})
+
 test('the app replaces the search summary, and the page has its title and icons', async ({ page }) => {
   await expect(page).toHaveTitle(/Weave Patterner – Free Online Weaving Draft Designer/)
   await expect(page.getByRole('heading', { name: /free online weaving draft designer/ })).toHaveCount(0)

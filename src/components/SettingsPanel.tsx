@@ -23,6 +23,7 @@ import {
 import { type ReactNode, useEffect, useId, useState } from 'react'
 import type { ColorRun } from '../colors'
 import type { ViewOptions } from '../hooks/useViewOptions'
+import { commitNumber, rangeText } from '../loomSize'
 import { patternColours } from '../seasons'
 import { tabbyColour } from '../tabby'
 import { MONO_FONT } from '../theme'
@@ -41,22 +42,29 @@ export const LIMITS = {
 export type Dim = keyof typeof LIMITS
 const DIM_LABEL: Record<Dim, string> = { shafts: 'Shafts', treadles: 'Treadles', ends: 'Ends', picks: 'Picks' }
 
-/** Number input that only commits (clamped) on blur or Enter, so typing "16" doesn't clamp at "1". */
+/**
+ * Number input that only commits (clamped) on blur or Enter, so typing "16" doesn't clamp at "1". Shows the allowed
+ * range underneath, or, after a value was out of range, what it was set to instead.
+ */
 function CommitField(props: {
   label: string
   value: number
   min: number
   max: number
   onCommit: (n: number) => void
+  /** What's counted, for the out-of-range note: "Max 128 shafts — set to 128". */
+  unit?: string
   width?: number | string
 }) {
-  const { label, value, min, max, onCommit, width = '100%' } = props
+  const { label, value, min, max, onCommit, unit, width = '100%' } = props
   const [text, setText] = useState(String(value))
+  const [note, setNote] = useState<string | null>(null)
   useEffect(() => setText(String(value)), [value])
   const commit = () => {
-    const n = Math.max(min, Math.min(max, Math.round(Number(text)) || min))
-    setText(String(n))
-    if (n !== value) onCommit(n)
+    const result = commitNumber(text, value, min, max, unit)
+    setText(String(result.value))
+    setNote(result.note)
+    if (result.value !== value) onCommit(result.value)
   }
   return (
     <TextField
@@ -64,10 +72,20 @@ function CommitField(props: {
       type="number"
       size="small"
       value={text}
-      onChange={(e) => setText(e.target.value)}
+      onChange={(e) => {
+        setText(e.target.value)
+        setNote(null)
+      }}
       onBlur={commit}
       onKeyDown={(e) => e.key === 'Enter' && commit()}
-      slotProps={{ htmlInput: { min, max } }}
+      helperText={note ?? rangeText(min, max)}
+      slotProps={{
+        htmlInput: { min, max },
+        formHelperText: {
+          role: note ? 'status' : undefined,
+          sx: note ? { color: 'warning.main', fontWeight: 600 } : undefined,
+        },
+      }}
       sx={{ width }}
     />
   )
@@ -353,6 +371,7 @@ export function SettingsPanel(p: Props) {
                 value={draft[dim]}
                 min={LIMITS[dim][0]}
                 max={LIMITS[dim][1]}
+                unit={DIM_LABEL[dim].toLowerCase()}
                 onCommit={(n) => p.onResize(dim, n)}
               />
             ))}
@@ -474,7 +493,7 @@ export function SettingsPanel(p: Props) {
       <Section title="Floats" help="checks">
         <SwitchRow label="Highlight floats longer than" checked={p.highlightFloats} onChange={p.onHighlightFloats} />
         <Box sx={FIELD_GRID}>
-          <CommitField label="Threads" value={p.floatLimit} min={1} max={99} onCommit={p.onFloatLimit} />
+          <CommitField label="Threads" value={p.floatLimit} min={1} max={99} unit="threads" onCommit={p.onFloatLimit} />
         </Box>
         {p.highlightFloats && (
           <Typography variant="body2" color="text.secondary" role="status" data-testid="float-note" sx={{ mt: 1 }}>
