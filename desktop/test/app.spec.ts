@@ -5,7 +5,7 @@ import { type ElectronApplication, _electron as electron, expect, test } from '@
 
 /** The desktop app, started from the repo (its main program serves the built site in dist/), with its own data. */
 async function launch(data = mkdtempSync(join(tmpdir(), 'patterner-'))): Promise<ElectronApplication> {
-  const app = await electron.launch({ args: ['desktop/main.cjs', `--user-data-dir=${data}`] })
+  const app = await electron.launch({ args: ['desktop/main.cjs', `--user-data-dir=${data}`, '--mute-audio'] })
   // Wait for the first page, so a test's own navigation doesn't race it.
   await expect((await app.firstWindow()).getByRole('group', { name: 'Threading' })).toBeVisible()
   return app

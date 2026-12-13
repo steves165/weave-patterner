@@ -14,8 +14,9 @@ const BASE_URL = LIVE ?? `http://localhost:${PORT}/`
 // The 3D preview needs WebGL. With no GPU, Chromium draws it in software with SwiftShader; point Vulkan at the copy
 // bundled with Chromium so it doesn't try (and crash on) system drivers, as happens under WSL.
 const swiftshader = join(dirname(chromium.executablePath()), 'vk_swiftshader_icd.json')
+// --mute-audio: the apps play sounds (the weaving chime, knit and sew effects), which mustn't come out of the speakers.
 const launchOptions = {
-  args: ['--enable-unsafe-swiftshader'],
+  args: ['--enable-unsafe-swiftshader', '--mute-audio'],
   env: existsSync(swiftshader) ? { ...process.env, VK_ICD_FILENAMES: swiftshader } : undefined,
 }
 

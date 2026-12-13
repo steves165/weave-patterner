@@ -121,7 +121,7 @@ const sewSocial = `<!doctype html><html><head><style>
   <div class="art"><div class="sketch">${dressSketch}</div><div class="pieces">${dressPieces}</div></div>
 </body></html>`
 
-const browser = await chromium.launch()
+const browser = await chromium.launch({ args: ['--mute-audio'] })
 const page = await browser.newPage()
 for (const [dir, svg] of [
   ['public', icon],
