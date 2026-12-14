@@ -1,6 +1,7 @@
 import { Button, Dialog, DialogActions, DialogContent, Stack, TextField } from '@mui/material'
 import { useEffect, useState } from 'react'
 import { DialogTitle } from '../components/DialogTitle'
+import { KeepColoursSwitch } from '../components/KeepColoursSwitch'
 import { FIELD_GRID, LIMITS, LoomChoice } from '../components/SettingsPanel'
 import { usePhone } from '../layout'
 
@@ -92,6 +93,7 @@ export function NewDialog(p: Props) {
             ]}
             onChange={(v) => setTwill(v === 'twill')}
           />
+          <KeepColoursSwitch />
           <button type="submit" hidden />
         </Stack>
       </DialogContent>

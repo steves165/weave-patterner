@@ -19,9 +19,11 @@ import { useEffect, useMemo, useState } from 'react'
 import { applyStripes, type ColorRun, darkAndLight, expandRuns, PRESETS, toRuns, withStripe } from '../colors'
 import { ColourInput } from '../components/ColourInput'
 import { DialogTitle } from '../components/DialogTitle'
+import { KeepColoursSwitch } from '../components/KeepColoursSwitch'
 import { PatternThumb } from '../components/PatternThumb'
 import { StripeEditor } from '../components/StripeEditor'
 import { useSavedPresets } from '../hooks/useSavedPresets'
+import { useKeepColours, withColoursOf } from '../keepColours'
 import { usePhone } from '../layout'
 import { themeColours } from '../seasons'
 import type { Draft } from '../weave'
@@ -65,11 +67,16 @@ export function ColorsDialog({ open, draft, onClose, onApply }: Props) {
   const setLight = (light: string) => setColours((c) => ({ ...c, light }))
   const setAccent = (accent: string) => setColours((c) => ({ ...c, accent }))
   // Each preset in the chosen colours, for its preview and to use.
+  const [keep] = useKeepColours()
+  // With "Keep my colours", every preset is shown (and used) in the colours the draft has now.
+  const yours = (d: Draft) => (keep ? withColoursOf(d, draft) : d)
   const built = useMemo(
     () => PRESETS.map((preset) => ({ preset, draft: preset.build(dark, light, accent) })),
     [dark, light, accent],
   )
-  const saved = useSavedPresets(open && tab === 1)
+  const savedPresets = useSavedPresets(open && tab === 1)
+  const saved = savedPresets.map((p) => ({ ...p, draft: yours(p.draft) }))
+  const inYourColours = keep ? ', in your colours' : ''
   const [error, setError] = useState<string | null>(null)
   const colors = side === 'warp' ? draft.warpColors : draft.weftColors
 
@@ -155,23 +162,27 @@ export function ColorsDialog({ open, draft, onClose, onApply }: Props) {
           </Stack>
         ) : (
           <Stack sx={{ gap: 2, pt: 1 }}>
-            <Stack direction="row" sx={{ gap: 2, alignItems: 'center' }}>
-              <Stack direction="row" sx={{ gap: 1, alignItems: 'center' }}>
-                <ColourInput label="Dark colour" value={dark} onChange={setDark} />
-                <Typography>Dark</Typography>
+            <KeepColoursSwitch />
+            {!keep && (
+              <Stack direction="row" sx={{ gap: 2, alignItems: 'center' }}>
+                <Stack direction="row" sx={{ gap: 1, alignItems: 'center' }}>
+                  <ColourInput label="Dark colour" value={dark} onChange={setDark} />
+                  <Typography>Dark</Typography>
+                </Stack>
+                <Stack direction="row" sx={{ gap: 1, alignItems: 'center' }}>
+                  <ColourInput label="Light colour" value={light} onChange={setLight} />
+                  <Typography>Light</Typography>
+                </Stack>
+                <Stack direction="row" sx={{ gap: 1, alignItems: 'center' }}>
+                  <ColourInput label="Accent colour" value={accent} onChange={setAccent} />
+                  <Typography>Accent</Typography>
+                </Stack>
               </Stack>
-              <Stack direction="row" sx={{ gap: 1, alignItems: 'center' }}>
-                <ColourInput label="Light colour" value={light} onChange={setLight} />
-                <Typography>Light</Typography>
-              </Stack>
-              <Stack direction="row" sx={{ gap: 1, alignItems: 'center' }}>
-                <ColourInput label="Accent colour" value={accent} onChange={setAccent} />
-                <Typography>Accent</Typography>
-              </Stack>
-            </Stack>
+            )}
             <Typography variant="body2" color="text.secondary">
-              They start in the theme's colours. A preset replaces the whole draft (undo brings it back); some use the
-              accent too, and the tartans keep their own colours.
+              {keep
+                ? 'A preset replaces the weave (undo brings it back), and your warp and weft colours carry on across it.'
+                : "They start in the theme's colours. A preset replaces the whole draft (undo brings it back); some use the accent too, and the tartans keep their own colours."}
             </Typography>
             {saved.length > 0 && (
               <>
@@ -179,7 +190,7 @@ export function ColorsDialog({ open, draft, onClose, onApply }: Props) {
                   Your presets
                 </Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ mt: -1.5 }}>
-                  Saved patterns starred as presets under Load, in their own colours.
+                  Saved patterns starred as presets under Load, in {keep ? 'your colours' : 'their own colours'}.
                 </Typography>
                 {saved.map((p) => (
                   <Card key={`saved-${p.name}`} variant="outlined" data-saved-preset={p.name}>
@@ -196,7 +207,7 @@ export function ColorsDialog({ open, draft, onClose, onApply }: Props) {
                       <CardActions sx={{ p: 0 }}>
                         <Button
                           aria-label={`Use ${p.name}`}
-                          onClick={() => onApply(p.draft, `Applied your ${p.name} preset`)}
+                          onClick={() => onApply(p.draft, `Applied your ${p.name} preset${inYourColours}`)}
                         >
                           Use
                         </Button>
@@ -209,26 +220,32 @@ export function ColorsDialog({ open, draft, onClose, onApply }: Props) {
                 </Typography>
               </>
             )}
-            {built.map(({ preset: p, draft: d }) => (
-              <Card key={p.id} variant="outlined">
-                <Stack direction="row" sx={{ gap: 2, alignItems: 'center', p: 1.5 }}>
-                  <PatternThumb draft={d} size={64} />
-                  <CardContent sx={{ p: 0, flex: 1, minWidth: 0, '&:last-child': { pb: 0 } }}>
-                    <Typography variant="subtitle1" component="h3">
-                      {p.name}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      {p.description}
-                    </Typography>
-                  </CardContent>
-                  <CardActions sx={{ p: 0 }}>
-                    <Button aria-label={`Use ${p.name}`} onClick={() => onApply(d, `Applied the ${p.name} preset`)}>
-                      Use
-                    </Button>
-                  </CardActions>
-                </Stack>
-              </Card>
-            ))}
+            {built.map(({ preset: p, draft: own }) => {
+              const d = yours(own)
+              return (
+                <Card key={p.id} variant="outlined">
+                  <Stack direction="row" sx={{ gap: 2, alignItems: 'center', p: 1.5 }}>
+                    <PatternThumb draft={d} size={64} />
+                    <CardContent sx={{ p: 0, flex: 1, minWidth: 0, '&:last-child': { pb: 0 } }}>
+                      <Typography variant="subtitle1" component="h3">
+                        {p.name}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        {p.description}
+                      </Typography>
+                    </CardContent>
+                    <CardActions sx={{ p: 0 }}>
+                      <Button
+                        aria-label={`Use ${p.name}`}
+                        onClick={() => onApply(d, `Applied the ${p.name} preset${inYourColours}`)}
+                      >
+                        Use
+                      </Button>
+                    </CardActions>
+                  </Stack>
+                </Card>
+              )
+            })}
           </Stack>
         )}
       </DialogContent>

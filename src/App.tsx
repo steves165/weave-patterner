@@ -64,6 +64,7 @@ import { useSharedPatternLink } from './hooks/useSharedPatternLink'
 import { useViewOptions } from './hooks/useViewOptions'
 import { useYarns } from './hooks/useYarns'
 import { draftPng, draftSvg } from './imageExport'
+import { keepingColours, withColoursOf } from './keepColours'
 import { useCompact, usePhone, useRoomForSidebar, useTouch, useViewportWidth } from './layout'
 import { isDirectTieup, toLiftplan, toTreadling } from './liftplan'
 import { resizeLoss } from './loomSize'
@@ -838,14 +839,16 @@ export default function App() {
                   treadling: sized.treadling.map((r) => r.map(() => false)),
                 }
             // Not open(), which keeps to the loom type chosen before: this pattern brings its own.
-            const next = liftplan ? toLiftplan(d) : d
+            const shaped = liftplan ? toLiftplan(d) : d
+            const keep = keepingColours()
+            const next = keep ? withColoursOf(shaped, draft) : shaped
             drawing(next, () => {
               setView({ noTieup: liftplan })
               startPattern(next)
               setName(null)
               setDialog(null)
               setToast(
-                `New pattern: ${size.shafts} shafts, ${liftplan ? 'lift plan' : `${size.treadles} treadles`}, ${size.ends} × ${size.picks}`,
+                `New pattern: ${size.shafts} shafts, ${liftplan ? 'lift plan' : `${size.treadles} treadles`}, ${size.ends} × ${size.picks}${keep ? ', in your colours' : ''}`,
               )
             })
           }}
@@ -853,8 +856,13 @@ export default function App() {
         <LoadDialog
           open={dialog === 'load'}
           presets
+          keepColours
           onClose={() => setDialog(null)}
-          onLoad={(p) => open(p.draft, p.name, `Loaded "${p.name}"`)}
+          onLoad={(p) =>
+            keepingColours()
+              ? open(withColoursOf(p.draft, draft), p.name, `Loaded "${p.name}" in your colours`)
+              : open(p.draft, p.name, `Loaded "${p.name}"`)
+          }
           onRenamed={(from, to) => setName((cur) => (cur === from ? to : cur))}
         />
         <ImportDialog

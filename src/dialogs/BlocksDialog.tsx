@@ -20,6 +20,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { darkAndLight, PRESETS } from '../colors'
 import { DialogTitle } from '../components/DialogTitle'
+import { KeepColoursSwitch } from '../components/KeepColoursSwitch'
 import {
   addBlock,
   blockContents,
@@ -41,6 +42,7 @@ import {
   weftBlock,
 } from '../endBlocks'
 import { useSavedPresets } from '../hooks/useSavedPresets'
+import { useKeepColours } from '../keepColours'
 import { usePhone } from '../layout'
 import { themeColours } from '../seasons'
 import type { Draft } from '../weave'
@@ -122,6 +124,8 @@ export function BlocksDialog({ open, draft, focus, store, onStore, onChange, onM
   const phone = usePhone()
   const blocks = draft.blocks ?? []
   const savedPresets = useSavedPresets(open)
+  const [keep] = useKeepColours()
+  const inYourColours = keep ? ', in your colours' : ''
   // The built-in presets in the theme's colours, as in the Colours dialog.
   const builtIn = useMemo(() => {
     const { warp, weft, accent } = themeColours()
@@ -192,6 +196,9 @@ export function BlocksDialog({ open, draft, focus, store, onStore, onChange, onM
           </Alert>
         )}
 
+        <Box sx={{ mb: 2 }}>
+          <KeepColoursSwitch />
+        </Box>
         <Typography variant="subtitle2" component="h3" sx={{ mb: 1 }}>
           Blocks in this pattern
         </Typography>
@@ -242,9 +249,9 @@ export function BlocksDialog({ open, draft, focus, store, onStore, onChange, onM
                     const saved = store.find((s) => s.name === e.target.value)
                     if (saved)
                       tryIt(() => {
-                        const next = replaceBlock(draft, i, saved)
+                        const next = replaceBlock(draft, i, saved, { colours: !keep })
                         onChange(() => next)
-                        onMessage(`Block ${blockLetter(i)} is now "${saved.name}"`)
+                        onMessage(`Block ${blockLetter(i)} is now "${saved.name}"${inYourColours}`)
                       })
                   }}
                   sx={{ width: 130 }}
@@ -270,9 +277,11 @@ export function BlocksDialog({ open, draft, focus, store, onStore, onChange, onM
                   const choice = presetChoices.find((c) => c.key === e.target.value)
                   if (choice)
                     tryIt(() => {
-                      const next = presetIntoBlock(draft, i, choice.draft, { name: choice.name })
+                      const next = presetIntoBlock(draft, i, choice.draft, { name: choice.name, colours: !keep })
                       onChange(() => next)
-                      onMessage(`Block ${blockLetter(i)} is now woven as ${choice.name}, all the way down`)
+                      onMessage(
+                        `Block ${blockLetter(i)} is now woven as ${choice.name}, all the way down${inYourColours}`,
+                      )
                     })
                 }}
                 sx={{ width: 160 }}
@@ -446,10 +455,10 @@ export function BlocksDialog({ open, draft, focus, store, onStore, onChange, onM
                 onClick={() =>
                   tryIt(() => {
                     const at = insertAt()
-                    const next = insertBlock(draft, s, at)
+                    const next = insertBlock(draft, s, at, { colours: !keep })
                     onChange(() => next)
                     onMessage(
-                      `Put in "${s.name}": ${s.threading.length} ends ${at === 0 ? 'at the start' : `after end ${at}`}${s.weave ? ', woven all the way down' : ''}`,
+                      `Put in "${s.name}": ${s.threading.length} ends ${at === 0 ? 'at the start' : `after end ${at}`}${s.weave ? ', woven all the way down' : ''}${inYourColours}`,
                     )
                   })
                 }

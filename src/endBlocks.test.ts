@@ -287,3 +287,41 @@ describe('saved blocks keep their weft', () => {
     ).toBeUndefined()
   })
 })
+
+describe('saved blocks and presets in your colours', () => {
+  const pointBlock: SavedBlock = {
+    name: 'Point',
+    threading: [0, 1, 2, 3, 2, 1],
+    warpColors: Array(6).fill('#123456'),
+    updatedAt: 1,
+  }
+  const mine = (): Draft => ({
+    ...draft(),
+    warpColors: draft().warpColors.map((_, i) => (i % 2 ? '#aaaaaa' : '#222222')),
+  })
+
+  it('puts a saved block in carrying on the warp colours there', () => {
+    const next = insertBlock(mine(), pointBlock, 4, { colours: false })
+    expect(next.warpColors.slice(4, 10)).toEqual(['#222222', '#aaaaaa', '#222222', '#aaaaaa', '#222222', '#aaaaaa'])
+    expect(next.warpColors).not.toContain('#123456')
+    expect(insertBlock(mine(), pointBlock, 4).warpColors.slice(4, 10)).toEqual(Array(6).fill('#123456'))
+  })
+
+  it("swaps a saved block in keeping the replaced block's colours", () => {
+    const d = { ...addBlock(mine(), 0, 1, 'A'), warpColors: ['#ff0000', '#00ff00', ...mine().warpColors.slice(2)] }
+    const next = replaceBlock(d, 0, pointBlock, { colours: false })
+    expect(next.warpColors.slice(0, 6)).toEqual(['#ff0000', '#00ff00', '#ff0000', '#00ff00', '#ff0000', '#00ff00'])
+  })
+
+  it('weaves a saved block with a weave in without its warp or weft colours', () => {
+    const woven: SavedBlock = {
+      ...pointBlock,
+      weave: { base: 0, lifts: [[0], [1]], weftColors: ['#999999', '#999999'] },
+    }
+    const d = mine()
+    const next = insertBlock(d, woven, 0, { colours: false })
+    expect(next.warpColors).not.toContain('#123456')
+    expect(next.weftColors).toEqual(d.weftColors)
+    expect(next.blocks?.[0].weave?.weft).toBeUndefined()
+  })
+})

@@ -336,8 +336,10 @@ export const weftBlock = (d: Draft) => (d.blocks ?? []).findIndex((b) => b.weave
 /**
  * Splices `count` ends at `at` for `saved`'s ends (shifting the blocks after them along) and makes them a block named
  * after it, weaving its pattern all the way down if it has one; otherwise its threading goes in as it was saved.
+ * With `colours` false the new ends keep the warp colours there (the replaced ends', or the warp's own sequence
+ * carried on) and the weft colours stay as they are.
  */
-function splice(d: Draft, at: number, count: number, saved: SavedBlock, replacing?: number): Draft {
+function splice(d: Draft, at: number, count: number, saved: SavedBlock, replacing?: number, colours = true): Draft {
   const ends = d.ends - count + saved.threading.length
   if (ends > MAX_ENDS) throw new Error(`That would make ${ends} ends: patterns can have up to ${MAX_ENDS}`)
   const weaving = weavingOfSaved(saved)
@@ -348,29 +350,42 @@ function splice(d: Draft, at: number, count: number, saved: SavedBlock, replacin
     .map((b) => (b.from >= at + count ? { ...b, from: b.from + shift, to: b.to + shift } : b))
   // Unthreaded until woven, so the shafts it gets are its own.
   const filler = weaving ? saved.threading.map(() => -1) : saved.threading
+  const width = saved.threading.length
+  const replaced = d.warpColors.slice(at, at + count)
+  const newColours = colours
+    ? saved.warpColors
+    : replaced.length
+      ? fill(replaced, width)
+      : Array.from({ length: width }, (_, k) => d.warpColors[(at + k) % d.warpColors.length])
   const next: Draft = {
     ...grown,
     ends,
     threading: [...d.threading.slice(0, at), ...filler, ...d.threading.slice(at + count)],
-    warpColors: [...d.warpColors.slice(0, at), ...saved.warpColors, ...d.warpColors.slice(at + count)],
+    warpColors: [...d.warpColors.slice(0, at), ...newColours, ...d.warpColors.slice(at + count)],
     blocks,
   }
   const placed = addBlock(next, at, at + saved.threading.length - 1, saved.name)
   if (!weaving) return weaveBlocks(placed)
   const i = (placed.blocks ?? []).findIndex((b) => b.from === at)
-  return weaveInto(placed, i, weaving)
+  return weaveInto(placed, i, weaving, { colours })
 }
 
-/** Puts a saved block in before end `at` (0-based; `ends` adds it at the end), weaving its pattern all the way down. */
-export function insertBlock(d: Draft, saved: SavedBlock, at: number): Draft {
-  return splice(d, Math.max(0, Math.min(d.ends, at)), 0, saved)
+/**
+ * Puts a saved block in before end `at` (0-based; `ends` adds it at the end), weaving its pattern all the way down.
+ * With `colours` false it comes in without its own colours.
+ */
+export function insertBlock(d: Draft, saved: SavedBlock, at: number, opts: { colours?: boolean } = {}): Draft {
+  return splice(d, Math.max(0, Math.min(d.ends, at)), 0, saved, undefined, opts.colours !== false)
 }
 
-/** Swaps the ends of block i for a saved block, which may be longer or shorter, weaving its pattern all the way down. */
-export function replaceBlock(d: Draft, i: number, saved: SavedBlock): Draft {
+/**
+ * Swaps the ends of block i for a saved block, which may be longer or shorter, weaving its pattern all the way down.
+ * With `colours` false the ends keep the block's colours.
+ */
+export function replaceBlock(d: Draft, i: number, saved: SavedBlock, opts: { colours?: boolean } = {}): Draft {
   const b = d.blocks?.[i]
   if (!b) return d
-  return splice(d, b.from, b.to - b.from + 1, saved, i)
+  return splice(d, b.from, b.to - b.from + 1, saved, i, opts.colours !== false)
 }
 
 /** The next unused "Saved block N" name. */

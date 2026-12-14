@@ -22,6 +22,7 @@ import {
 } from '@mui/material'
 import { type ReactNode, useCallback, useEffect, useState } from 'react'
 import { DialogTitle } from '../components/DialogTitle'
+import { KeepColoursSwitch } from '../components/KeepColoursSwitch'
 import { PatternThumb } from '../components/PatternThumb'
 import { usePhone } from '../layout'
 import { bringOver, moved, onNewAddress } from '../move'
@@ -42,6 +43,8 @@ interface Props<T> {
   onRenamed: (from: string, to: string | null) => void
   /** Patterns can be starred to be offered as presets (weaving drafts). */
   presets?: boolean
+  /** Offers "Keep my colours" (weaving drafts): the app then loads the pattern in the current colours. */
+  keepColours?: boolean
 }
 
 const weaveThumb = (d: unknown) => <PatternThumb draft={d as Draft} />
@@ -59,6 +62,7 @@ export function LoadDialog<T = Draft>({
   onLoad,
   onRenamed,
   presets = false,
+  keepColours = false,
 }: Props<T>) {
   const phone = usePhone()
   const [patterns, setPatterns] = useState<Saved<T>[] | null>(null)
@@ -122,6 +126,11 @@ export function LoadDialog<T = Draft>({
         </Typography>
       </DialogTitle>
       <DialogContent dividers sx={{ p: 0 }}>
+        {keepColours && patterns && patterns.length > 0 && (
+          <Box sx={{ px: 2, pt: 1.5, pb: 0.5 }}>
+            <KeepColoursSwitch />
+          </Box>
+        )}
         {error && (
           <Alert severity="error" sx={{ m: 2 }}>
             {error}
