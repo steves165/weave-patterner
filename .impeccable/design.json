@@ -1,0 +1,590 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T18:13:12+00:00",
+  "title": "Design System: Weave Patterner",
+  "extensions": {
+    "colorMeta": {
+      "blush-ground": {
+        "role": "neutral",
+        "displayName": "Blush Ground",
+        "canonical": "#fff0f6",
+        "tonalRamp": [
+          "#0f090c",
+          "#2a2326",
+          "#483f43",
+          "#695d62",
+          "#8b7e83",
+          "#ada1a6",
+          "#d0c6ca",
+          "#f4ecef"
+        ]
+      },
+      "blush-panel": {
+        "role": "neutral",
+        "displayName": "Blush Panel",
+        "canonical": "#fff8fb",
+        "tonalRamp": [
+          "#0d0a0b",
+          "#272425",
+          "#454142",
+          "#655f62",
+          "#868083",
+          "#a9a3a6",
+          "#ccc8ca",
+          "#f1edef"
+        ]
+      },
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#fffdfe",
+        "tonalRamp": [
+          "#0c0b0b",
+          "#262525",
+          "#434142",
+          "#626161",
+          "#838282",
+          "#a6a4a5",
+          "#cac9c9",
+          "#efeeef"
+        ]
+      },
+      "petal-line": {
+        "role": "neutral",
+        "displayName": "Petal Line",
+        "canonical": "#f6d2e1",
+        "tonalRamp": [
+          "#13070c",
+          "#311f27",
+          "#513a44",
+          "#745864",
+          "#977885",
+          "#b89ca8",
+          "#dac1cb",
+          "#fde8f0"
+        ]
+      },
+      "petal-hover": {
+        "role": "neutral",
+        "displayName": "Petal Hover",
+        "canonical": "#ffe1ed",
+        "tonalRamp": [
+          "#12080c",
+          "#2f2026",
+          "#4f3c44",
+          "#715a63",
+          "#937a84",
+          "#b59ea7",
+          "#d7c3cb",
+          "#fae9f0"
+        ]
+      },
+      "petal-segment": {
+        "role": "neutral",
+        "displayName": "Petal Segment",
+        "canonical": "#fce1ec",
+        "tonalRamp": [
+          "#11080c",
+          "#2e2126",
+          "#4e3c44",
+          "#705a63",
+          "#927b84",
+          "#b39fa7",
+          "#d6c3cb",
+          "#f9eaf0"
+        ]
+      },
+      "rose-field": {
+        "role": "neutral",
+        "displayName": "Rose Field",
+        "canonical": "#f0bcd2",
+        "tonalRamp": [
+          "#16050d",
+          "#361b28",
+          "#583645",
+          "#7d5365",
+          "#a07387",
+          "#c098a9",
+          "#e2becc",
+          "#ffe5f1"
+        ]
+      },
+      "rose-field-hover": {
+        "role": "neutral",
+        "displayName": "Rose Field Hover",
+        "canonical": "#e08aaf",
+        "tonalRamp": [
+          "#1d000d",
+          "#401128",
+          "#662a46",
+          "#8e4566",
+          "#b36688",
+          "#d38daa",
+          "#f2b5ce",
+          "#ffdef2"
+        ]
+      },
+      "loom-magenta": {
+        "role": "primary",
+        "displayName": "Loom Magenta",
+        "canonical": "#d6246e",
+        "tonalRamp": [
+          "#2b0007",
+          "#55001e",
+          "#830039",
+          "#b30057",
+          "#dc3b77",
+          "#fa6f9b",
+          "#ff9ec0",
+          "#ffcce7"
+        ]
+      },
+      "heather-secondary": {
+        "role": "secondary",
+        "displayName": "Heather Secondary",
+        "canonical": "#7a4462",
+        "tonalRamp": [
+          "#18030f",
+          "#39182b",
+          "#5c3249",
+          "#824e6a",
+          "#a56f8c",
+          "#c694ae",
+          "#e6bbd1",
+          "#ffe2f5"
+        ]
+      },
+      "aubergine-ink": {
+        "role": "neutral",
+        "displayName": "Aubergine Ink",
+        "canonical": "#2b1622",
+        "tonalRamp": [
+          "#12070d",
+          "#2f2028",
+          "#4f3b46",
+          "#715966",
+          "#937a87",
+          "#b59da9",
+          "#d7c2cd",
+          "#fae9f2"
+        ]
+      },
+      "plum-body": {
+        "role": "neutral",
+        "displayName": "Plum Body",
+        "canonical": "#5e2f48",
+        "tonalRamp": [
+          "#17040e",
+          "#371a29",
+          "#5a3448",
+          "#7f5068",
+          "#a3718a",
+          "#c396ac",
+          "#e4bccf",
+          "#ffe3f3"
+        ]
+      },
+      "mauve-muted": {
+        "role": "neutral",
+        "displayName": "Mauve Muted",
+        "canonical": "#85506b",
+        "tonalRamp": [
+          "#18030e",
+          "#381929",
+          "#5b3348",
+          "#814f68",
+          "#a4708a",
+          "#c595ac",
+          "#e6bbcf",
+          "#ffe3f4"
+        ]
+      },
+      "amber-warn-ink": {
+        "role": "status",
+        "displayName": "Amber Warn Ink",
+        "canonical": "#9a5b00",
+        "tonalRamp": [
+          "#1d0300",
+          "#3f1900",
+          "#643400",
+          "#8b5100",
+          "#b07330",
+          "#cf9862",
+          "#efbf91",
+          "#ffe6c0"
+        ]
+      },
+      "moss-ok": {
+        "role": "status",
+        "displayName": "Moss Ok",
+        "canonical": "#2f5b32",
+        "tonalRamp": [
+          "#001001",
+          "#112c13",
+          "#294b2b",
+          "#446d46",
+          "#648f66",
+          "#8bb18c",
+          "#b3d4b3",
+          "#dcf7dc"
+        ]
+      },
+      "grid-line": {
+        "role": "neutral",
+        "displayName": "Grid Line",
+        "canonical": "#f5cddd",
+        "tonalRamp": [
+          "#14060c",
+          "#321e27",
+          "#533944",
+          "#765764",
+          "#997785",
+          "#ba9ba8",
+          "#dcc1cb",
+          "#fee7f0"
+        ]
+      },
+      "grid-heavy": {
+        "role": "neutral",
+        "displayName": "Grid Heavy",
+        "canonical": "#d08aa9",
+        "tonalRamp": [
+          "#1a020e",
+          "#3c1629",
+          "#603046",
+          "#874b67",
+          "#ab6c88",
+          "#cb92aa",
+          "#ebb8ce",
+          "#ffe1f2"
+        ]
+      },
+      "grid-on": {
+        "role": "neutral",
+        "displayName": "Grid On",
+        "canonical": "#3b1730",
+        "tonalRamp": [
+          "#150510",
+          "#341c2c",
+          "#56364b",
+          "#7a536c",
+          "#9d748e",
+          "#be98b0",
+          "#dfbed2",
+          "#ffe5f6"
+        ]
+      },
+      "night-ground": {
+        "role": "neutral",
+        "displayName": "Night Ground",
+        "canonical": "#170b13",
+        "tonalRamp": [
+          "#0f090d",
+          "#2b2228",
+          "#4a3e45",
+          "#6b5c65",
+          "#8d7d87",
+          "#afa0a9",
+          "#d2c5cd",
+          "#f6ebf1"
+        ]
+      },
+      "night-panel": {
+        "role": "neutral",
+        "displayName": "Night Panel",
+        "canonical": "#21111c",
+        "tonalRamp": [
+          "#10080e",
+          "#2d2129",
+          "#4c3d47",
+          "#6e5b67",
+          "#907b88",
+          "#b19fab",
+          "#d4c4ce",
+          "#f8eaf3"
+        ]
+      },
+      "night-magenta": {
+        "role": "primary",
+        "displayName": "Night Magenta",
+        "canonical": "#e36a9c",
+        "tonalRamp": [
+          "#23000c",
+          "#490027",
+          "#731944",
+          "#9e3364",
+          "#c55785",
+          "#e481a7",
+          "#ffabcb",
+          "#ffd6f0"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#fce8f1",
+        "tonalRamp": [
+          "#10090c",
+          "#2c2226",
+          "#4b3e44",
+          "#6c5c63",
+          "#8e7d85",
+          "#afa0a7",
+          "#d2c5cb",
+          "#f6ebf0"
+        ]
+      },
+      "knit-teal": {
+        "role": "primary",
+        "displayName": "Knit Teal",
+        "canonical": "#00796b",
+        "tonalRamp": [
+          "#00110c",
+          "#002f27",
+          "#004f44",
+          "#067164",
+          "#3b9385",
+          "#6db5a8",
+          "#9bd7cb",
+          "#c9fbf0"
+        ]
+      },
+      "knit-mint-ground": {
+        "role": "neutral",
+        "displayName": "Knit Mint Ground",
+        "canonical": "#eef8f6",
+        "tonalRamp": [
+          "#080c0b",
+          "#212625",
+          "#3d4442",
+          "#5b6362",
+          "#7c8483",
+          "#9fa7a5",
+          "#c4cbc9",
+          "#eaf0ef"
+        ]
+      },
+      "sew-indigo": {
+        "role": "primary",
+        "displayName": "Sew Indigo",
+        "canonical": "#3949ab",
+        "tonalRamp": [
+          "#04022f",
+          "#151c58",
+          "#2c3985",
+          "#4557b4",
+          "#647ada",
+          "#899ff5",
+          "#b0c5ff",
+          "#d9ecff"
+        ]
+      },
+      "sew-lavender-ground": {
+        "role": "neutral",
+        "displayName": "Sew Lavender Ground",
+        "canonical": "#eef0fb",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#24252a",
+          "#404149",
+          "#5f6169",
+          "#80828b",
+          "#a3a4ad",
+          "#c7c9d0",
+          "#edeef4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Pattern page titles."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Pattern page sections and MUI headings."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "The wordmark only."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running text and controls in the app."
+      },
+      "body-page": {
+        "displayName": "Body Page",
+        "purpose": "Running text on the static pattern pages (46rem measure)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, segments and field labels, sentence case."
+      },
+      "numeric": {
+        "displayName": "Numeric",
+        "purpose": "Counts, sizes, pick numbers and colour codes, tabular."
+      }
+    },
+    "shadows": [
+      {
+        "name": "segment-glow",
+        "value": "0 2px 6px rgba(214, 36, 110, 0.35)",
+        "purpose": "The selected option in a segmented control."
+      },
+      {
+        "name": "switch-thumb",
+        "value": "0 1px 2px rgba(160, 30, 90, 0.3)",
+        "purpose": "Switch thumbs."
+      },
+      {
+        "name": "floating-sheet",
+        "value": "0 12px 40px rgba(160, 30, 90, 0.07)",
+        "purpose": "Popovers and sheets."
+      },
+      {
+        "name": "consent-card",
+        "value": "0 6px 24px #0004",
+        "purpose": "The analytics banner on pattern pages."
+      }
+    ],
+    "motion": [
+      {
+        "name": "menu-open",
+        "value": "160ms",
+        "purpose": "Menus and popovers opening."
+      },
+      {
+        "name": "menu-close",
+        "value": "110ms",
+        "purpose": "Menus and popovers closing."
+      },
+      {
+        "name": "enter",
+        "value": "380ms cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "Panels arriving."
+      },
+      {
+        "name": "cell-pop",
+        "value": "180ms cubic-bezier(0.3, 1.6, 0.5, 1)",
+        "purpose": "A painted grid cell."
+      },
+      {
+        "name": "grow",
+        "value": "260ms cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "Growing a draft."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "600px"
+      },
+      {
+        "name": "tablet",
+        "value": "900px"
+      },
+      {
+        "name": "desktop",
+        "value": "1200px"
+      },
+      {
+        "name": "wide",
+        "value": "1300px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Contained accent pill for the main action.",
+      "html": "<button class=\"ds-btn\">Open this draft</button>",
+      "css": ".ds-btn{font:600 14px/1.75 'Nunito Variable',Nunito,sans-serif;background:#d6246e;color:#fff;border:0;border-radius:999px;padding:6px 14px;cursor:pointer;transition:background .15s}.ds-btn:hover{background:#b81d5d}.ds-btn:active{background:#a01a51}.ds-btn:focus-visible{outline:2px solid #d6246e;outline-offset:2px}"
+    },
+    {
+      "name": "Outlined Button",
+      "kind": "button",
+      "refersTo": "button-outlined",
+      "description": "Paper-white pill with a rose outline for secondary actions.",
+      "html": "<button class=\"ds-btn-o\">Save</button>",
+      "css": ".ds-btn-o{font:600 14px/1.75 'Nunito Variable',Nunito,sans-serif;background:#fffdfe;color:#d6246e;border:1px solid #f0bcd2;border-radius:999px;padding:5px 14px;cursor:pointer}.ds-btn-o:hover{border-color:#e08aaf;background:#ffe1ed}.ds-btn-o:active{background:#fce1ec}.ds-btn-o:focus-visible{outline:2px solid #d6246e;outline-offset:2px}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "nav",
+      "refersTo": "segmented-group",
+      "description": "Pill track of options; the chosen one fills with the accent.",
+      "html": "<div class=\"ds-seg\"><button class=\"ds-seg-o on\">Draft</button><button class=\"ds-seg-o\">Cloth</button><button class=\"ds-seg-o\">3D</button></div>",
+      "css": ".ds-seg{display:inline-flex;gap:2px;padding:3px;background:#fce1ec;border-radius:999px}.ds-seg-o{font:600 14px/1.75 'Nunito Variable',Nunito,sans-serif;color:#85506b;background:none;border:0;border-radius:999px;padding:4px 14px;cursor:pointer}.ds-seg-o:hover{background:#ffe1ed}.ds-seg-o:focus-visible{outline:2px solid #d6246e}.ds-seg-o.on{background:#d6246e;color:#fff;box-shadow:0 2px 6px rgba(214,36,110,.35)}"
+    },
+    {
+      "name": "Number Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Rounded field with a 2px rose outline and tabular numbers.",
+      "html": "<label class=\"ds-f\"><span>Ends</span><input value=\"24\"></label>",
+      "css": ".ds-f{display:inline-flex;flex-direction:column;gap:4px;font:600 13px 'Nunito Variable',Nunito,sans-serif;color:#85506b}.ds-f input{font:500 15px 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;width:90px;padding:8px 12px;background:#fffdfe;color:#2b1622;border:2px solid #f0bcd2;border-radius:14px}.ds-f input:hover{border-color:#e08aaf}.ds-f input:focus-visible{outline:none;border-color:#d6246e}"
+    },
+    {
+      "name": "Switch",
+      "kind": "custom",
+      "refersTo": "segmented-selected",
+      "description": "Small pill switch, accent track when on.",
+      "html": "<button class=\"ds-sw\" role=\"switch\" aria-checked=\"true\"><span></span></button>",
+      "css": ".ds-sw{width:36px;height:20px;border:0;border-radius:10px;background:#d6246e;position:relative;cursor:pointer}.ds-sw span{position:absolute;top:2px;left:18px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(160,30,90,.3)}.ds-sw[aria-checked=false]{background:#ebb9ce}.ds-sw[aria-checked=false] span{left:2px}.ds-sw:focus-visible{outline:2px solid #d6246e;outline-offset:2px}.ds-sw:active span{width:18px}"
+    },
+    {
+      "name": "Pattern Card",
+      "kind": "card",
+      "refersTo": "pattern-card",
+      "description": "A pattern on the pattern pages: drawdown picture, name, one line.",
+      "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-dd\"></div><b>Herringbone</b><p>A 4-shaft twill that reverses.</p></a>",
+      "css": ".ds-card{display:block;width:220px;background:#fff8fb;border:1px solid #f6d2e1;border-radius:14px;padding:12px 16px;text-decoration:none;color:#d6246e;font:700 16px 'Nunito Variable',Nunito,sans-serif}.ds-card:hover{border-color:#e08aaf}.ds-card:focus-visible{outline:2px solid #d6246e;outline-offset:2px}.ds-card:active{background:#ffe1ed}.ds-card p{margin:4px 0 0;font-weight:400;font-size:15px;color:#85506b}.ds-dd{height:90px;border-radius:8px;margin-bottom:8px;background:repeating-linear-gradient(45deg,#1f3a5f 0 6px,#f3e9d2 6px 12px)}"
+    },
+    {
+      "name": "Draft Grid",
+      "kind": "custom",
+      "refersTo": "draft-cell-on",
+      "description": "Signature: paper cells, 1px lines, heavier every four.",
+      "html": "<div class=\"ds-grid\"><i class=\"on\"></i><i></i><i></i><i></i><i></i><i class=\"on\"></i><i></i><i></i><i></i><i></i><i class=\"on\"></i><i></i><i></i><i></i><i></i><i class=\"on\"></i></div>",
+      "css": ".ds-grid{display:inline-grid;grid-template-columns:repeat(4,18px);gap:1px;padding:1px;background:#f5cddd;outline:1px solid #d08aa9;outline-offset:-1px}.ds-grid i{width:18px;height:18px;background:#fffdfe}.ds-grid i.on{background:#3b1730}.ds-grid i:hover{box-shadow:inset 0 0 0 2px #d6246e}.ds-grid i:focus-visible{outline:2px solid #d6246e}.ds-grid i:active{background:#ffe1ed}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Craft-Room Table",
+    "overview": "Weave Patterner is a bright, tidy table in a craft room: the draft is laid out in the middle and everything needed\nto change it is within reach, softly coloured and rounded so nothing feels like office software. The shell is warm\nblush and paper white with one magenta accent; the threading, tie-up, treadling and drawdown are crisp grids on\npaper, and the user's own warp and weft colours are the loudest thing on the screen.\n\nThe same table serves three crafts. Weave is magenta on blush, Knit teal on mint, Sew indigo on lavender-grey; each\nhas a deep, dark-mode twin (plum, deep green, navy), and seasonal themes repaint the shell without touching the\ncloth. The static pattern pages use the same palette and fonts as the app, so a visitor from search arrives at the\nsame table.\n\nIt rejects three things outright: corporate SaaS (grey dashboards, blue buttons, dense data tables), UI chrome that\ncompetes with the cloth, and cutesy clutter (mascots, stickers, decorative yarn illustrations). Friendliness comes\nfrom shape, type and tone, not from decoration.",
+    "keyCharacteristics": [
+      "One accent colour per craft, used for action and selection only.",
+      "Pill-shaped buttons and segmented controls; generously rounded fields, cards and dialogs.",
+      "Fredoka for the name and headings, Nunito for everything people read, IBM Plex Mono for numbers.",
+      "Paper-white grids with a heavier line every four, and the user's colours in the drawdown.",
+      "Quiet, tinted shadows; depth is a hint, never a layer cake."
+    ],
+    "rules": [
+      {
+        "name": "The Cloth Comes First Rule",
+        "body": "The shell's colours never appear in the drawdown unless the user chose them; the\ndefault and preset drafts should read as cloth, not as UI chrome.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Accent Rule",
+        "body": "Each craft has exactly one accent; it marks what can be pressed or what is chosen, and\nnothing decorative.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "**Do** use the craft's accent (#d6246e for Weave) only for actions, selection and focus.",
+      "**Do** keep buttons and segmented controls as pills (999px) with sentence-case Nunito 600 labels.",
+      "**Do** use the `--wp-*` CSS variables (and the brand objects in `src/brands.ts`) rather than new colour values, so Knit, Sew, dark mode and the seasonal themes all follow.",
+      "**Do** put numbers in IBM Plex Mono with tabular figures.",
+      "**Do** tint shadows with the craft's hue in light mode."
+    ],
+    "donts": [
+      "**Don't** make it look like corporate SaaS: no grey dashboards, blue default buttons or dense data tables.",
+      "**Don't** let UI colour compete with the cloth; never weave the default draft in the shell's own magenta and pink.",
+      "**Don't** add mascots, stickers or decorative yarn illustrations.",
+      "**Don't** round the draft grid's cells or use uppercase labels."
+    ]
+  }
+}
